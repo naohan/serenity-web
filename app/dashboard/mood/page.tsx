@@ -123,9 +123,10 @@ export default function MoodPage() {
   const handleEdit = (mood: DailyMood) => {
     setEditingMood(mood);
     // El backend devuelve mood como número, necesitamos convertirlo a string para el formulario
-    const moodOption = MOOD_OPTIONS.find(m => m.moodValue === (typeof mood.mood === 'number' ? mood.mood : parseInt(mood.mood.toString())));
+    const moodValue = typeof mood.mood === 'number' ? mood.mood : (typeof mood.mood === 'string' ? parseInt(mood.mood) : 0);
+    const moodOption = MOOD_OPTIONS.find(m => m.moodValue === moodValue);
     setFormData({
-      mood: moodOption?.value || mood.mood.toString(),
+      mood: moodOption?.value || moodValue.toString(),
       date: mood.date.split('T')[0],
       notes: mood.note || mood.notes || '', // Usar note (backend) o notes (legacy)
     });
@@ -188,11 +189,17 @@ export default function MoodPage() {
             <div className="text-center py-6">
               <div className="w-24 h-24 rounded-full bg-[#E6F9F4] flex items-center justify-center mx-auto mb-4">
                 <span className="text-4xl">
-                  {MOOD_OPTIONS.find(m => m.value === todayMood.mood)?.emoji || '😊'}
+                  {(() => {
+                    const moodValue = typeof todayMood.mood === 'number' ? todayMood.mood : (typeof todayMood.mood === 'string' ? parseInt(todayMood.mood) : 0);
+                    return MOOD_OPTIONS.find(m => m.moodValue === moodValue)?.emoji || '😊';
+                  })()}
                 </span>
               </div>
               <p className="text-2xl font-semibold text-[#1E1E1E] mb-2">
-                {MOOD_OPTIONS.find(m => m.moodValue === (typeof todayMood.mood === 'number' ? todayMood.mood : parseInt(todayMood.mood.toString())))?.value || `Estado ${todayMood.mood}`}
+                {(() => {
+                  const moodValue = typeof todayMood.mood === 'number' ? todayMood.mood : (typeof todayMood.mood === 'string' ? parseInt(todayMood.mood) : 0);
+                  return MOOD_OPTIONS.find(m => m.moodValue === moodValue)?.value || `Estado ${moodValue}`;
+                })()}
               </p>
               {(todayMood.note || todayMood.notes) && (
                 <p className="text-[#6B7280] text-sm">{todayMood.note || todayMood.notes}</p>
@@ -301,7 +308,10 @@ export default function MoodPage() {
                 <CardContent className="p-6">
                   <div className="flex items-start justify-between mb-4">
                     <div className="text-4xl">
-                      {MOOD_OPTIONS.find(m => m.value === mood.mood)?.emoji || '😊'}
+                      {(() => {
+                        const moodValue = typeof mood.mood === 'number' ? mood.mood : (typeof mood.mood === 'string' ? parseInt(mood.mood) : 0);
+                        return MOOD_OPTIONS.find(m => m.moodValue === moodValue)?.emoji || '😊';
+                      })()}
                     </div>
                     <div className="text-right">
                       <p className="text-sm text-[#6B7280]">
@@ -314,7 +324,10 @@ export default function MoodPage() {
                     </div>
                   </div>
                   <h3 className="font-semibold text-[#1E1E1E] mb-2">
-                    {MOOD_OPTIONS.find(m => m.moodValue === (typeof mood.mood === 'number' ? mood.mood : parseInt(mood.mood.toString())))?.value || `Estado ${mood.mood}`}
+                    {(() => {
+                      const moodValue = typeof mood.mood === 'number' ? mood.mood : (typeof mood.mood === 'string' ? parseInt(mood.mood) : 0);
+                      return MOOD_OPTIONS.find(m => m.moodValue === moodValue)?.value || `Estado ${moodValue}`;
+                    })()}
                   </h3>
                   {(mood.note || mood.notes) && (
                     <p className="text-sm text-[#6B7280] mb-4">{mood.note || mood.notes}</p>

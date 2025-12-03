@@ -1,12 +1,8 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  // Permitir acceso desde la red local durante desarrollo
-  allowedDevOrigins: [
-    'localhost',
-    '127.0.0.1',
-    '192.168.1.2',
-  ],
+  // Configuración para producción
+  output: 'standalone',
 };
 
 export default nextConfig;

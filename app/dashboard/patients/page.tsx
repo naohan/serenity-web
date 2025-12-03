@@ -44,13 +44,15 @@ export default function PatientsPage() {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     try {
+      const patientData = {
+        ...formData,
+        userId: formData.userId ? parseInt(formData.userId) : undefined,
+      };
+      
       if (editingPatient) {
-        await updatePatient(editingPatient.id, formData);
+        await updatePatient(editingPatient.id, patientData);
       } else {
-        await createPatient({
-          ...formData,
-          userId: formData.userId ? parseInt(formData.userId) : undefined,
-        });
+        await createPatient(patientData);
       }
       setShowForm(false);
       setEditingPatient(null);

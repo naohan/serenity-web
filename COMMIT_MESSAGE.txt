@@ -1,0 +1,12 @@
+fix: Corregir errores de TypeScript y actualizar URL del backend
+
+- Corregir errores de tipos en mood/page.tsx y patients/page.tsx
+- Actualizar URL del backend a https://serenity-9svt.onrender.com/api
+- Simplificar configuración de next.config.ts y vercel.json
+- Crear página unificada para pacientes (patient-home)
+- Agregar hooks faltantes (useEmotionalStates)
+- Mejorar manejo de errores en chat, reports y prescriptions
+- Completar funcionalidades de Settings (actualización de perfil y cambio de contraseña)
+- Agregar filtros y búsqueda en Reports y Prescriptions
+- Corregir tipos TypeScript para coincidir con DTOs del backend
+
