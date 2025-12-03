@@ -1,0 +1,12 @@
+services:
+  - type: web
+    name: serenity-web
+    runtime: node
+    buildCommand: npm install && npm run build
+    startCommand: npm start
+    envVars:
+      - key: NEXT_PUBLIC_API_BASE_URL
+        value: https://serenity-9svt.onrender.com/api
+      - key: NODE_ENV
+        value: production
+
